@@ -1,0 +1,12 @@
+                         precision    recall  f1-score   support
+
+青苹果(apple_granny_smith)     1.0000    1.0000    1.0000        60
+              柠檬(lemon)     1.0000    1.0000    1.0000        60
+          橘子(mandarine)     1.0000    1.0000    1.0000        60
+             橙子(orange)     1.0000    1.0000    1.0000        60
+                梨(pear)     1.0000    1.0000    1.0000        60
+         草莓(strawberry)     1.0000    1.0000    1.0000        60
+
+               accuracy                         1.0000       360
+              macro avg     1.0000    1.0000    1.0000       360
+           weighted avg     1.0000    1.0000    1.0000       360

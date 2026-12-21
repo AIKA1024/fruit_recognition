@@ -1,0 +1,673 @@
+{
+  "tag": "e2",
+  "checkpoint": "models\\e2_resnet18_frozen_best.pth",
+  "split": "test",
+  "evaluated_at": "2026-12-21 13:25:02",
+  "num_samples": 360,
+  "accuracy": 0.955556,
+  "macro_precision": 0.958578,
+  "macro_recall": 0.955556,
+  "macro_f1": 0.955446,
+  "top3_accuracy": 1.0,
+  "test_loss": 0.171307,
+  "avg_inference_ms_per_image": 10.084,
+  "correct_count": 344,
+  "error_count": 16,
+  "classes": [
+    "apple_granny_smith",
+    "lemon",
+    "mandarine",
+    "orange",
+    "pear",
+    "strawberry"
+  ],
+  "classes_zh": [
+    "青苹果",
+    "柠檬",
+    "橘子",
+    "橙子",
+    "梨",
+    "草莓"
+  ],
+  "per_class": {
+    "apple_granny_smith": {
+      "zh": "青苹果",
+      "precision": 0.8923,
+      "recall": 0.9667,
+      "f1": 0.928,
+      "support": 60
+    },
+    "lemon": {
+      "zh": "柠檬",
+      "precision": 1.0,
+      "recall": 0.8833,
+      "f1": 0.9381,
+      "support": 60
+    },
+    "mandarine": {
+      "zh": "橘子",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    },
+    "orange": {
+      "zh": "橙子",
+      "precision": 0.8955,
+      "recall": 1.0,
+      "f1": 0.9449,
+      "support": 60
+    },
+    "pear": {
+      "zh": "梨",
+      "precision": 0.9636,
+      "recall": 0.8833,
+      "f1": 0.9217,
+      "support": 60
+    },
+    "strawberry": {
+      "zh": "草莓",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    }
+  },
+  "confusion_matrix": [
+    [
+      58,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      53,
+      0,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      0,
+      53,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      60
+    ]
+  ],
+  "best_epoch_from_ckpt": 4,
+  "img_size": 160,
+  "arch": "resnet18",
+  "correct_cases": [
+    {
+      "filename": "test/strawberry/strawberry_0025.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\strawberry\\strawberry_0025.jpg",
+      "true_key": "strawberry",
+      "true_zh": "草莓",
+      "pred_key": "strawberry",
+      "pred_zh": "草莓",
+      "confidence": 0.9995,
+      "top3": [
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.9995
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0002
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0002
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/apple_granny_smith/apple_granny_smith_0030.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\apple_granny_smith\\apple_granny_smith_0030.jpg",
+      "true_key": "apple_granny_smith",
+      "true_zh": "青苹果",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.9985,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.9985
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0004
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0004
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/strawberry/strawberry_0055.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\strawberry\\strawberry_0055.jpg",
+      "true_key": "strawberry",
+      "true_zh": "草莓",
+      "pred_key": "strawberry",
+      "pred_zh": "草莓",
+      "confidence": 0.9985,
+      "top3": [
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.9985
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0007
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0004
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/apple_granny_smith/apple_granny_smith_0015.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\apple_granny_smith\\apple_granny_smith_0015.jpg",
+      "true_key": "apple_granny_smith",
+      "true_zh": "青苹果",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.9982,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.9982
+        },
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.0004
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0004
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/strawberry/strawberry_0021.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\strawberry\\strawberry_0021.jpg",
+      "true_key": "strawberry",
+      "true_zh": "草莓",
+      "pred_key": "strawberry",
+      "pred_zh": "草莓",
+      "confidence": 0.9982,
+      "top3": [
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.9982
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0007
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0005
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/strawberry/strawberry_0044.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\strawberry\\strawberry_0044.jpg",
+      "true_key": "strawberry",
+      "true_zh": "草莓",
+      "pred_key": "strawberry",
+      "pred_zh": "草莓",
+      "confidence": 0.9982,
+      "top3": [
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.9982
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0008
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0004
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/apple_granny_smith/apple_granny_smith_0023.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\apple_granny_smith\\apple_granny_smith_0023.jpg",
+      "true_key": "apple_granny_smith",
+      "true_zh": "青苹果",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.9979,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.9979
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0008
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.0004
+        }
+      ],
+      "correct": true
+    },
+    {
+      "filename": "test/strawberry/strawberry_0023.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\strawberry\\strawberry_0023.jpg",
+      "true_key": "strawberry",
+      "true_zh": "草莓",
+      "pred_key": "strawberry",
+      "pred_zh": "草莓",
+      "confidence": 0.9979,
+      "top3": [
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.9979
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0007
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0007
+        }
+      ],
+      "correct": true
+    }
+  ],
+  "error_cases": [
+    {
+      "filename": "test/pear/pear_0048.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0048.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.7726,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.7726
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0991
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.0548
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/pear/pear_0013.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0013.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.7057,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.7057
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.1311
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.1041
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/pear/pear_0016.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0016.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.6016,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.6016
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.204
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.1006
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/lemon/lemon_0033.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\lemon\\lemon_0033.jpg",
+      "true_key": "lemon",
+      "true_zh": "柠檬",
+      "pred_key": "orange",
+      "pred_zh": "橙子",
+      "confidence": 0.5732,
+      "top3": [
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.5732
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.3226
+        },
+        {
+          "key": "mandarine",
+          "zh": "橘子",
+          "score": 0.0432
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/apple_granny_smith/apple_granny_smith_0003.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\apple_granny_smith\\apple_granny_smith_0003.jpg",
+      "true_key": "apple_granny_smith",
+      "true_zh": "青苹果",
+      "pred_key": "pear",
+      "pred_zh": "梨",
+      "confidence": 0.5585,
+      "top3": [
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.5585
+        },
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.3154
+        },
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.0739
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/lemon/lemon_0001.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\lemon\\lemon_0001.jpg",
+      "true_key": "lemon",
+      "true_zh": "柠檬",
+      "pred_key": "orange",
+      "pred_zh": "橙子",
+      "confidence": 0.5581,
+      "top3": [
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.5581
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.3059
+        },
+        {
+          "key": "mandarine",
+          "zh": "橘子",
+          "score": 0.0619
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/pear/pear_0046.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0046.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.5293,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.5293
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.155
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.1439
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/pear/pear_0022.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0022.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.5248,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.5248
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.295
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.0689
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/lemon/lemon_0044.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\lemon\\lemon_0044.jpg",
+      "true_key": "lemon",
+      "true_zh": "柠檬",
+      "pred_key": "orange",
+      "pred_zh": "橙子",
+      "confidence": 0.5228,
+      "top3": [
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.5228
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.3671
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.0605
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/pear/pear_0020.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\pear\\pear_0020.jpg",
+      "true_key": "pear",
+      "true_zh": "梨",
+      "pred_key": "apple_granny_smith",
+      "pred_zh": "青苹果",
+      "confidence": 0.4862,
+      "top3": [
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.4862
+        },
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.2321
+        },
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.1188
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/lemon/lemon_0014.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\lemon\\lemon_0014.jpg",
+      "true_key": "lemon",
+      "true_zh": "柠檬",
+      "pred_key": "orange",
+      "pred_zh": "橙子",
+      "confidence": 0.4841,
+      "top3": [
+        {
+          "key": "orange",
+          "zh": "橙子",
+          "score": 0.4841
+        },
+        {
+          "key": "lemon",
+          "zh": "柠檬",
+          "score": 0.4059
+        },
+        {
+          "key": "mandarine",
+          "zh": "橘子",
+          "score": 0.0432
+        }
+      ],
+      "correct": false
+    },
+    {
+      "filename": "test/apple_granny_smith/apple_granny_smith_0027.jpg",
+      "abs_path": "C:\\Users\\AIKA\\Downloads\\作业\\深度学习\\fruit_recognition\\dataset\\test\\apple_granny_smith\\apple_granny_smith_0027.jpg",
+      "true_key": "apple_granny_smith",
+      "true_zh": "青苹果",
+      "pred_key": "pear",
+      "pred_zh": "梨",
+      "confidence": 0.4783,
+      "top3": [
+        {
+          "key": "pear",
+          "zh": "梨",
+          "score": 0.4783
+        },
+        {
+          "key": "apple_granny_smith",
+          "zh": "青苹果",
+          "score": 0.3874
+        },
+        {
+          "key": "strawberry",
+          "zh": "草莓",
+          "score": 0.0831
+        }
+      ],
+      "correct": false
+    }
+  ]
+}
