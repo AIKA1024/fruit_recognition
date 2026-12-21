@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>果识 FruitVision · 水果图像识别</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f8f5b'/%3E%3Ccircle cx='16' cy='18' r='8' fill='white'/%3E%3Cpath d='M16 11c.3-3 1.6-4.8 4-5.8' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 9c-4.6-2.8-10 .4-10 6.6C6 21.8 10.6 27 16 27s10-5.2 10-11.4C26 9.4 20.6 6.2 16 9Z" fill="currentColor"/>
+            <path d="M16 9c.2-3 1.6-5 4.2-6.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16.4 7.6c2.4-2.6 5.4-3.2 8-2.4-.6 2.8-2.8 4.8-6.6 4.8" fill="currentColor" opacity=".75"/>
+          </svg>
+        </div>
+        <div>
+          <h1>果识 FruitVision</h1>
+          <p class="subtitle">基于 PyTorch 迁移学习的六类水果图像识别</p>
+        </div>
+      </div>
+      <div id="statusPill" class="status-pill status-pending">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">正在连接服务…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="workspace" aria-label="识别工作区">
+      <article class="card upload-card">
+        <div class="card-head">
+          <h2>上传图片</h2>
+          <span class="step">步骤 1</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="点击选择图片，或将图片拖拽到此处">
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+            <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="17" cy="20" r="3.2" fill="currentColor"/>
+            <path d="M10 33l9.5-9 6.5 6 5.5-5L38 33" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <p class="dz-title">点击选择图片，或拖拽到这里</p>
+          <p class="dz-sub">支持 JPG / PNG / WEBP，单张不超过 10 MB</p>
+        </div>
+
+        <div id="cameraBar" class="camera-bar">
+          <button id="cameraBtn" class="btn btn-ghost btn-sm" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="13.5" r="3.6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8.5 7l1.2-2h4.6l1.2 2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            调用摄像头拍摄
+          </button>
+          <span class="camera-note">也可以现场拍一张水果照片</span>
+        </div>
+
+        <div id="cameraPanel" class="camera-panel" hidden>
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-actions">
+            <button id="captureBtn" class="btn btn-primary btn-sm" type="button">拍摄并识别</button>
+            <button id="closeCameraBtn" class="btn btn-ghost btn-sm" type="button">关闭摄像头</button>
+          </div>
+        </div>
+
+        <div id="previewBox" class="preview-box" hidden>
+          <div class="preview-frame">
+            <img id="previewImg" alt="待识别图片预览">
+          </div>
+          <div class="file-meta">
+            <span id="fileName" class="file-name"></span>
+            <span id="fileInfo" class="file-info"></span>
+          </div>
+          <div class="actions">
+            <button id="predictBtn" class="btn btn-primary" type="button">开始识别</button>
+            <button id="reselectBtn" class="btn btn-ghost" type="button">重新选择</button>
+          </div>
+        </div>
+
+        <p class="upload-tip">拍摄建议：单个水果居中、光线充足、背景简洁。模型基于 Fruits-360 白底实拍数据训练，背景杂乱或光线过暗时准确率会下降。</p>
+
+        <p id="uploadError" class="inline-error" role="alert" hidden></p>
+      </article>
+
+      <article class="card result-card" aria-label="识别结果">
+        <div class="card-head">
+          <h2>识别结果</h2>
+          <span class="step">步骤 2</span>
+        </div>
+
+        <div id="resultEmpty" class="result-state result-empty">
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <circle cx="32" cy="34" r="19" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 5"/>
+              <path d="M32 22c.4-4 2.6-6.6 6.6-7.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M27 34l4 4 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>上传一张水果图片并点击「开始识别」<br><span>预测结果由保存的 PyTorch 模型实时推理得到</span></p>
+        </div>
+
+        <div id="resultLoading" class="result-state result-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>模型正在推理，请稍候…</p>
+        </div>
+
+        <div id="resultError" class="result-state result-error" role="alert" hidden>
+          <div class="error-badge" aria-hidden="true">!</div>
+          <p class="err-title">识别失败</p>
+          <p id="resultErrorMsg" class="err-msg"></p>
+          <button id="retryBtn" class="btn btn-ghost btn-sm" type="button">重试</button>
+        </div>
+
+        <div id="resultSuccess" class="result-state result-success" hidden aria-live="polite">
+          <div class="result-main">
+            <div class="result-label">
+              <span class="label-tag">预测类别</span>
+              <h3 id="resZh">—</h3>
+              <p id="resEn" class="res-en">—</p>
+            </div>
+            <div class="conf-ring" id="confRing">
+              <div class="conf-inner">
+                <strong id="resConf">0%</strong>
+                <span>置信度</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="top3">
+            <p class="block-title">Top-3 预测结果</p>
+            <ul id="top3List" class="top3-list"></ul>
+          </div>
+
+          <div class="result-foot">
+            <div class="foot-item"><span>推理耗时</span><strong id="resLatency">—</strong></div>
+            <div class="foot-item"><span>图片输入</span><strong id="resInput">—</strong></div>
+            <div class="foot-item"><span>模型版本</span><strong id="resVersion">—</strong></div>
+          </div>
+
+          <p id="resHint" class="hint" hidden></p>
+
+          <div class="actions">
+            <button id="againBtn" class="btn btn-ghost btn-sm" type="button">再次识别</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="info-strip" aria-label="模型信息">
+      <div class="metric"><span class="metric-label">模型结构</span><span class="metric-value" id="infoArch">—</span></div>
+      <div class="metric"><span class="metric-label">识别类别</span><span class="metric-value" id="infoClasses">—</span></div>
+      <div class="metric"><span class="metric-label">输入尺寸</span><span class="metric-value" id="infoSize">—</span></div>
+      <div class="metric"><span class="metric-label">模型参数量</span><span class="metric-value" id="infoParams">—</span></div>
+    </section>
+
+    <section class="card samples-card" aria-label="数据样例">
+      <div class="card-head">
+        <h2>六类水果样例</h2>
+        <span class="card-note">图片来自真实数据集 · 点击任一样例可直接体验识别</span>
+      </div>
+      <div id="samplesGrid" class="samples-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>数据集：Fruit-360 六类子集（仅用于课程学习） · 模型：<span id="footerModel">加载中…</span></p>
+      <p>所有预测结果均由本地 PyTorch 模型实时计算，页面不保存任何固定答案。</p>
+    </div>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
