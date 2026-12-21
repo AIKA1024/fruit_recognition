@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 数据集原始压缩包缓存（不随仓库提交；dataset/ 下已整理好的子集随项目提交）
+.cache/
+*.parquet
+
+# 运行产物
+runs/*/hparams/
+outputs/eval_examples_*/
+*.log
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Word 临时锁文件
+~$*
+
+# 模型权重（体积大，不入库；随提交压缩包分发）
+models/*.pth

@@ -1,0 +1,8 @@
+平台：GitHub
+项目地址：https://github.com/AIKA1024/fruit_recognition
+仓库可见性：公开（或已向评阅教师授权访问）
+
+说明：
+1. 请先在 GitHub 账号 AIKA1024 下创建公开仓库 fruit_recognition 并推送本地 git 仓库的全部提交历史；
+2. 若仓库名不同，请把上面的项目地址改为实际地址，并同步更新 README.md 与项目设计报告封面中的代码链接；
+3. 推送后请在浏览器中无痕窗口打开该链接，确认未登录状态下也能访问。

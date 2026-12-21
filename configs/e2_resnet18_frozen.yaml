@@ -1,0 +1,19 @@
+# E2 迁移学习（冻结主干）：仅训练 ResNet18 分类头
+exp_name: e2_resnet18_frozen_lr1e-3
+model_name: FruitVision-ResNet18-Frozen
+arch: resnet18
+pretrained: true
+freeze_backbone: true
+img_size: 160
+epochs: 12
+batch_size: 32
+lr: 0.001
+optimizer: adam
+weight_decay: 0.0001
+label_smoothing: 0.0
+augment: true
+scheduler: cosine
+seed: 42
+num_workers: 0
+output_checkpoint: models/e2_resnet18_frozen_best.pth
+promote: false

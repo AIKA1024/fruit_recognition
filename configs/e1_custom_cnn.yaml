@@ -1,0 +1,19 @@
+# E1 基线：自定义 CNN 从头训练
+exp_name: e1_custom_cnn_lr1e-3
+model_name: FruitVision-CustomCNN
+arch: custom_cnn
+pretrained: false
+freeze_backbone: false
+img_size: 112
+epochs: 20
+batch_size: 32
+lr: 0.001
+optimizer: adam
+weight_decay: 0.0001
+label_smoothing: 0.0
+augment: true
+scheduler: cosine
+seed: 42
+num_workers: 0
+output_checkpoint: models/e1_custom_cnn_best.pth
+promote: false

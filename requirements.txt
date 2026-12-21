@@ -1,0 +1,15 @@
+# 运行环境：Python 3.10+（本项目实测 Python 3.13）
+# PyTorch 安装：CPU 版即可完成全部训练与推理，见 README 第 3 节
+torch==2.16.0
+torchvision==0.29.2
+numpy>=2.0
+pillow>=10.0
+scikit-learn>=1.4
+matplotlib>=3.8
+pandas>=2.2
+pyarrow>=16.0
+pyyaml>=6.0
+tensorboard>=2.16
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
