@@ -1,0 +1,100 @@
+{
+  "source": {
+    "name": "Fruit-360 subset (6 classes) via HuggingFace dataset PedroSampaio/fruits-360",
+    "url": "https://huggingface.co/datasets/PedroSampaio/fruits-360",
+    "original": "Fruit-360, Horea Muresan & Mihai Oltean, https://github.com/Horea94/Fruit-Images-Dataset",
+    "license_note": "HF 镜像标注 license: mit；原始 Fruit-360 为研究用途数据集，本项目仅用于课程学习，不用于商业用途。",
+    "train_parquet_sha256": "f106d2e75ef050c474eef29ad7dfb16faf5965b71eeef16a05761badb4004a98",
+    "test_parquet_sha256": "23efb4f7d60acc3fc141ca97c77ac27ec16dd7d8b172acf62bc8d90fe3af41cf",
+    "official_train_rows": 67690,
+    "official_test_rows": 22688
+  },
+  "selection": {
+    "classes": [
+      "apple_granny_smith",
+      "lemon",
+      "mandarine",
+      "orange",
+      "pear",
+      "strawberry"
+    ],
+    "per_class": {
+      "train": 144,
+      "val": 36,
+      "test": 60
+    },
+    "rule": "每类从官方 train 随机取 180 张，按 144/36 切成 train/val；每类从官方 test 随机取 60 张作为 test；按 SHA-1 去重",
+    "seed": 42,
+    "source_label_ids": {
+      "apple_granny_smith": 3,
+      "lemon": 48,
+      "mandarine": 52,
+      "orange": 66,
+      "pear": 71,
+      "strawberry": 101
+    }
+  },
+  "source_class_counts": {
+    "apple_granny_smith": {
+      "official_train": 492,
+      "official_test": 164
+    },
+    "lemon": {
+      "official_train": 492,
+      "official_test": 164
+    },
+    "mandarine": {
+      "official_train": 490,
+      "official_test": 166
+    },
+    "orange": {
+      "official_train": 479,
+      "official_test": 160
+    },
+    "pear": {
+      "official_train": 1188,
+      "official_test": 396
+    },
+    "strawberry": {
+      "official_train": 492,
+      "official_test": 164
+    }
+  },
+  "final_counts": {
+    "train": {
+      "apple_granny_smith": 144,
+      "lemon": 144,
+      "mandarine": 144,
+      "orange": 144,
+      "pear": 144,
+      "strawberry": 144
+    },
+    "val": {
+      "apple_granny_smith": 36,
+      "lemon": 36,
+      "mandarine": 36,
+      "orange": 36,
+      "pear": 36,
+      "strawberry": 36
+    },
+    "test": {
+      "apple_granny_smith": 60,
+      "lemon": 60,
+      "mandarine": 60,
+      "orange": 60,
+      "pear": 60,
+      "strawberry": 60
+    }
+  },
+  "dropped": {
+    "corrupted": 0,
+    "duplicate": 0
+  },
+  "final_totals": {
+    "train": 864,
+    "val": 216,
+    "test": 360
+  },
+  "total_images": 1440,
+  "leakage_check": "passed: 0 duplicate sha1 across splits"
+}
